@@ -1,0 +1,22 @@
+DAY 6 NOTES: Student Management System
+
+SQL CONSTRAINTS
+Primary Key    : Uniquely identifies each row. Cannot be NULL or repeated.
+Foreign Key    : A column referring to a key in another table. Keeps links valid.
+NOT NULL       : The column must have a value.
+UNIQUE         : No two rows can have the same value (example: email).
+AUTO_INCREMENT : MySQL generates the next number automatically. Strictly, this
+                 is a column attribute rather than a constraint.
+
+ER DIAGRAM
+TEACHERS (id PK, teacher_name, email, created_at)
+   | 1
+   |
+   | many
+COURSES (id PK, course_name, course_duration, course_fee, description,
+         teacher_id FK, created_at)
+   | 1
+   |
+   | many
+STUDENTS (id PK, student_name, email, phone, age, gender, address,
+          course_id FK, created_at)
